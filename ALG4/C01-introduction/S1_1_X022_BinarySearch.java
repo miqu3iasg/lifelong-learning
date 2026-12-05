@@ -39,8 +39,7 @@ import java.util.Scanner;
  * @version 1.0
  * @since 1.0
  */
-public class S1_1_X022_BinarySearch
-{
+public class S1_1_X022_BinarySearch {
     /**
      * Searches for a key in the entire array using recursive binary search.
      *
@@ -52,8 +51,7 @@ public class S1_1_X022_BinarySearch
      * @param depth the initial recursion depth
      * @return the index of the key if found; {@code -1} otherwise
      */
-    public static int rank(int key, int[] a, int depth)
-    {
+    public static int rank(int key, int[] a, int depth) {
         return rank(key, a, 0, a.length - 1, depth);
     }
 
@@ -77,35 +75,28 @@ public class S1_1_X022_BinarySearch
      *
      * @see <a href="https://algs4.cs.princeton.edu/14analysis/">Algorithms, 4th Edition, p. 25</a>
      */
-    public static int rank(int key, int[] a, int lo, int hi, int depth)
-    {
+    public static int rank(int key, int[] a, int lo, int hi, int depth) {
         /* See: https://stackoverflow.com/questions/28507978/recursion-depth-tabs-dents-in-java */
         String indent = "";
 
-        for (int i = 0; i < depth; i++)
-        {
+        for (int i = 0; i < depth; i++) {
             indent += "\t";
         }
 
         /* Another approach could be `String indent = "        ".repeat(depth);` */
 
-        System.out.println(
-            indent + "[" + depth + "] rank(lo=" + lo + ", hi=" + hi + ")"
-        );
+        System.out.println(indent + "[" + depth + "] rank(lo=" + lo + ", hi=" + hi + ")");
 
-        if (lo > hi)
-        {
+        if (lo > hi) {
             System.out.println(indent + "         -> Not found.");
             return -1;
         }
 
         int mid = lo + (hi - lo) / 2;
 
-        if  (key < a[mid]) return rank(key, a, lo, mid - 1, depth + 1);
+        if (key < a[mid]) return rank(key, a, lo, mid - 1, depth + 1);
         else if (key > a[mid]) return rank(key, a, mid + 1, hi, depth + 1);
-
-        else
-        {
+        else {
             System.out.println(indent + "         -> Found at index " + mid);
             return mid;
         }
@@ -125,18 +116,17 @@ public class S1_1_X022_BinarySearch
      * @throws IOException if an I/O error occurs while reading the whitelist
      * @throws ArrayIndexOutOfBoundsException if no whitelist path is provided
      */
-    public static void main(String[] args) throws IOException
-    {
+    public static void main(String[] args) throws IOException {
         Scanner scanner = new Scanner(System.in);
-        int[] whitelist = Files.lines(Path.of(args[0]))
-                               .flatMap(line -> Arrays.stream(line.trim().split("\\s+")))
-                               .mapToInt(Integer::parseInt)
-                               .toArray();
+        int[] whitelist =
+                Files.lines(Path.of(args[0]))
+                        .flatMap(line -> Arrays.stream(line.trim().split("\\s+")))
+                        .mapToInt(Integer::parseInt)
+                        .toArray();
 
         Arrays.sort(whitelist);
 
-        while(scanner.hasNextInt())
-        {
+        while (scanner.hasNextInt()) {
             int key = scanner.nextInt();
             System.out.println("\nSearching for: " + key);
             int result = rank(key, whitelist, 0);
@@ -144,4 +134,3 @@ public class S1_1_X022_BinarySearch
         }
     }
 }
-
