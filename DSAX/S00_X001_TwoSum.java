@@ -1,42 +1,16 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 /*
- * File:          S00_X001_TwoSum.java
- * Author:        Miquéias Medeiros <https://github.com/miqu3iasg>
- * Created:       2026-11-20
- * Source:        https://leetcode.com/problems/two-sum/description/
+ * https://leetcode.com/problems/two-sum
  *
- * Compilation:   $ javac -d out/S00_X001_TwoSum S00_X001_TwoSum.java
- * Execution:     $ java -cp out/S00_X001_TwoSum S00_X001_TwoSum
+ * Author:  Miquéias Alves Medeiros <https://github.com/miqu3iasg>
+ * created: 2026-11-20 19:22:39
  *
- * References:
- *   - https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html
- *
- * SPDX-License-Identifier: AGPL-3.0-only
- *
- * Copyright:     Copyright (c) 2026 Miquéias Medeiros <https://github.com/miqu3iasg>.
+ * Usage:
+ *   javac -d out Solution.java
+ *   java -cp out Solution < input.txt
  */
 
-import java.util.Arrays;
-import java.util.HashMap;
-
-/**
- * Demonstrates a solution to the Two Sum problem.
- *
- * <p>Creates an input array, invokes the solution, and prints the resulting
- * indices to standard output.
- *
- * @author Miquéias Medeiros
- * @version 1.0
- * @since 1.0
- */
-public class S00_X001_TwoSum
-{
-    public static void main(String[] args)
-    {
-        Solution sol = new Solution();
-        int[] result = sol.solve(new int[] {2, 7, 11, 15}, 9);
-        System.out.println(Arrays.toString(result));
-    }
-}
+import java.util.*;
 
 /**
  * Provides a solution to the Two Sum problem using a hash map.
@@ -48,14 +22,11 @@ public class S00_X001_TwoSum
  * numbers and their corresponding indices in a hash map. For each element,
  * it calculates the complement required to reach the target. If the
  * complement is already present in the map, the corresponding pair of
- * indices is returned.
+ * indices is returned. Time O(n), space O(n).
  *
- * @author Miquéias Medeiros
  * @version 1.0
- * @since 1.0
  */
-class Solution
-{
+class Solution {
     /**
      * Finds the indices of two numbers whose sum equals the target.
      *
@@ -71,11 +42,10 @@ class Solution
      *         sum equals the target
      * @throws IllegalArgumentException if no valid pair is found
      */
-    public int[] solve(int[] nums, int target)
-    {
+    public int[] solve(int[] nums, int target) {
+        // See: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html
         HashMap<Integer, Integer> seen = new HashMap<Integer, Integer>();
-        for(int i = 0; i < nums.length; i++)
-        {
+        for (int i = 0; i < nums.length; i++) {
             /*
              * The basic logic here is (considering the numbers 2, 7, 11, 15):
              *
@@ -96,19 +66,29 @@ class Solution
              *
              * int complement = 9 - 7; // 2
              *
-             * Does seen contain the number 2? Yes.
-             * We previously stored it at index 0.
+             * Does seen contain the number 2? Yes. We previously stored it at index 0.
              *
-             * Therefore, return the index of the previously stored number
-             * and the index of the current number:
+             * Therefore, return the index of the previously stored number and the index of the current number:
              *
              * return new int[] { 0, 1 };
              */
             int complement = target - nums[i];
-            if (seen.containsKey(complement)) return new int[] { seen.get(complement), i };
+            if (seen.containsKey(complement)) return new int[] {seen.get(complement), i};
             seen.put(nums[i], i);
         }
         throw new IllegalArgumentException("No solution found.");
     }
-}
 
+    public static void main(String[] args) {
+        check(new Solution().solve(new int[] {2, 7, 11, 15}, 9), new int[] {0, 1});
+        check(new Solution().solve(new int[] {3, 2, 4}, 6), new int[] {1, 2});
+        check(new Solution().solve(new int[] {3, 3}, 6), new int[] {0, 1});
+    }
+
+    static void check(Object got, Object want) {
+        System.out.println(
+                Objects.deepEquals(got, want)
+                        ? "PASS"
+                        : "FAIL: " + Arrays.deepToString(new Object[] {got}));
+    }
+}
