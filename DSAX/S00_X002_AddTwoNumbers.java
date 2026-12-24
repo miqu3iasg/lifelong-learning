@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /*
- *    https://leetcode.com/problems/two-sum
+ *    https://leetcode.com/problems/add-two-numbers
  *    Author:  Miquéias Alves Medeiros <https://github.com/miqu3iasg>
  *    Created: 2026-12-02 22:45:12
  */
@@ -10,44 +10,74 @@ import java.util.*;
 /**
  * Adds two numbers represented as linked lists of digits in reverse order.
  *
- * <p>Work in progress
+ * <p>The problem is as if it were a sum on paper: you add column by column, from right to left, carrying the excess
+ * value to the next column when it is greater than nine. The {@code carry} starts at zero, and it is replaced by
+ * the excess of the previous number.
  *
+ * <p>Each {@code ListNode} save a number backwards, and it helps, because the first number is already the first node that
+ * we are looking for.
+ *
+ * <p>{@code dummy} is a fake node, used to mark the start of the list. {@code tail} points always to the last node, where
+ * the next digit will be append. At the end, {@code return dummy.next} just skips the fake node and returns the
+ * response list.
+ *
+ * <p>The {@code while} loop continues as long as there's any digit in {@code p} or {@code q} or as long as there's any
+ * carry. On each loop:
+ *
+ * <ul>
+ *   <li>Takes the digits {@code x} and {@code y}. If there's no digit, uses zero.</li>
+ *   <li>Add {@code carry + x + y}.</li>
+ *   <li>Separate the result. e.g. if {@code sum} is 17, {@code sum / 10} is 1 (carry), and {@code sum % 10} is 7
+ *       (remaining).</li>
+ *   <li>Create a new list with the remaining digit and move foward {@code p} and {@code q}.</li>
+ * </ul>
+ *
+ * @author Miquéias Alves Medeiros
  * @version 1.0
+ * @see <a href="https://medium.com/@AlexanderObregon/solving-the-add-two-numbers-problem-on-leetcode-java-solutions-walkthrough-5d6f719c0f74">Solving Add Two Numbers.</a>
+ * @see <a href="https://neetcode.io/solutions/add-two-numbers">Add Two Numbers - Explanation.</a>
  */
 class Solution {
+    /**
+     * Adds two numbers represented by linked lists and returns their sum as a new linked list.
+     *
+     * @param l1 the first number, with its digits stored in reverse order
+     * @param l2 the second number, with its digits stored in reverse order
+     * @return a new linked list representing the sum, also in reverse order
+     */
     public ListNode solve(ListNode l1, ListNode l2) {
         ListNode p = l1;
         ListNode q = l2;
 
         int carry = 0;
 
-        /*
-         * TODO: If both node lists end, and I still have a carry, it just disappears. I need to check
-         * if there's any pending carry before finish the execution
-         */
-        while (p != null || q != null) {
+        ListNode dummy = new ListNode();
+        ListNode tail = dummy;
 
-            /*
-             * TODO: I can't do that because if p.val or q.val be null, it'll throw an error.
-             * I need to create some rule like: "if p exists, use p.val, otherwise, use 0", and.
-             * do the same thing for q.
-             */
-            int sum = p.val + q.val + carry;
+        while (p != null || q != null || carry != 0) {
+            int x = p != null ? p.val : 0;
+            int y = q != null ? q.val : 0;
 
-            carry = sum / 10;
+            int sum = x + y + carry;
 
-            int remainder = sum % 10;
+            carry = sum / 10; // takes the first place of the number.
 
-            /*
-             * I need to build an output list node. How am I going to do this? I don't have a clue.
-             */
-            ListNode list = new ListNode(remainder);
+            int remainder = sum % 10; // takes the remaining place of the number.
 
-            p = p.next;
-            q = q.next;
+            // This creates a list node progressively and sucessively, e.g. a -> b -> c -> null.
+            tail.next = new ListNode(remainder);
+
+            tail = tail.next;
+
+            if (p != null) {
+                p = p.next;
+            }
+            if (q != null) {
+                q = q.next;
+            }
         }
 
-        return null;
+        return dummy.next;
     }
 
     public static void main(String[] args) {
