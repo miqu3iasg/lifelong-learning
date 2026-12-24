@@ -132,5 +132,6 @@ public class S1_1_X022_BinarySearch {
             int result = rank(key, whitelist, 0);
             System.out.println("\nResult=" + result);
         }
+        scanner.close();
     }
 }
